@@ -1,0 +1,27 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  color: white;
+  font-size: 30px;
+}
+html,body{
+  height: 100%;
+  width: 100%;
+}
+body{
+  background-color: #111;
+}
+button{
+  background-color: lightskyblue;
+  height: 50px;
+  width: 200px;
+  font-size: 20px;
+  color: black;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+button:hover{
+  background-color: rgb(90, 161, 189);
+}

@@ -1,0 +1,128 @@
+----what is Vite----
+Vite is a modern frontend build tool that uses native ES modules and fast hot module replacement (HMR) to provide near-instant development startup and optimized production builds for React apps.
+
+----what is ES modules----
+ES modules are a way to organize and share JavaScript code across different files and modules. They allow you to import and export functionality from one module to another, making it easier to manage and maintain your code.
+
+----what is HMR----
+HMR is a feature that allows you to see the changes you make to your code reflected in the browser without having to refresh the page. This makes it much faster and easier to develop your application.
+
+----what is React----
+React is a JavaScript library for building user interfaces. It is a declarative, component-based library that allows you to create reusable UI components and manage their state in a predictable way.
+
+----hooks in react----
+In React, hooks are special functions that allow you to use state and lifecycle features inside functional components. Lifecycle refers to the different phases of a component, such as mounting, updating, and unmounting and how react behaves during these phases. Hooks like useEffect allow you to perform side effects during these phases. Before React 16.8, these features were only available in class components. With hooks, we can achieve the same functionality using simpler and more readable function components.
+
+----State & Lifecycle----
+State is a built-in React feature that allows components to maintain and manage their internal data, which can change over time. The useState hook is used to store and update this data. It is a way to store data that belongs to a component and can be updated, triggering a re-render of the component to reflect the new data. So Basically, state helps React components remember information and change what they display based on user actions or other events. 
+Lifecycle describes when and how React responds to these changes, including mounting, updating, and unmounting phases. The useEffect hook lets you run code during these lifecycle phases.
+
+----useState----
+useState is a React hook that allows you to add state to functional components. It returns an array with two elements: the current state value and a setter function to update it. The first element is the readable element and the second element is the setter function(kind of a function which will just change the value of readable element).
+Example:
+const [cnt,setCnt]=useState(0). If we do inside the button onclick={()=>setCnt(cnt+1)}, then for every click on the button 'cnt' increments on the frontend.
+
+----useEffect----
+useEffect is a React hook that allows you to perform side effects in functional components. Side effects are operations that have an effect on the outside world, such as making API calls, updating the DOM, or setting up event listeners. useEffect is a function that takes two arguments: a function that contains the side effect, and an optional array of dependencies. The dependencies array specifies the values that the side effect depends on. If the dependencies array is empty, the side effect will only run once, when the component mounts. If the dependencies array contains one or more values, the side effect will run whenever any of the values in the dependencies array change.
+
+----Two-way binding----
+**Two-way binding** means that the UI (usually form inputs) and the component state are kept in sync both directions i.e.:
+UI → State: When the user types, the state updates.
+State → UI: When the state changes, the UI reflects it.
+
+---Fragments---
+Fragments are used to group multiple elements without adding an extra node to the DOM.
+Example:
+return (<>
+  <h1>Hello</h1>
+  <h2>World</h2>
+</>)
+
+----Components in React----
+Components are the building blocks of a React application. They are independent, reusable pieces of UI that can be combined to create complex interfaces. Components can be functional or class-based, and they can manage their own state and lifecycle.
+
+
+----props----
+Props (short for properties) are a way to pass data from a parent component to a child component in React. They are read-only and immutable, meaning that a child component cannot modify the props it receives from its parent. Props are used to configure and customize child components, allowing them to display different data or behave differently based on the parent's configuration.
+Example:
+const Parent = () => {
+  return (
+    <Child name="John" age={30} />
+  );
+};
+
+const Child = (props) => {
+  return (
+    <div>
+      <h1>{props.name}</h1>
+      <p>{props.age}</p>
+    </div>
+  );
+};
+
+----Props drilling----
+
+Imagine you have a big family (your React app) and you want to give a secret message (props) to your youngest cousin (a deeply nested component).
+
+But there's a catch: you can only talk to the person right next to you.
+
+So you tell the message to your sibling (passing props).
+
+Your sibling tells the person next to them (passing props again).
+
+This continues down the line, person by person, until it finally reaches the youngest cousin.
+
+That's props drilling! The message (props) has to pass through many intermediate people (components) just to reach its destination.
+
+So in short:
+Props drilling is when you pass props through multiple layers of components, even if the intermediate components don't need the data. It's like passing a message through several people, where only the last person needs it, but everyone in between has to handle it just to pass it along.
+
+----API----
+An API (Application Programming Interface) is a set of rules and protocols that allows different software applications to communicate with each other. It acts as an intermediary that enables one application to request information or functionality from another application and receive a response. 
+- Not only this, the API's server(kitchen) also prepare a response in JSON format. It is mandatory to prepare the response in JSON format because it is a universal language which can be understood by all the programming languages.
+
+----Axios----
+Axios is a popular JavaScript library used for making HTTP requests (like GET, POST, PUT, DELETE) to external APIs or server in a simple and flexible way and handle responses in your React application. APIs are like waiters in a restaurant. You (the client) with the help of axios tell the waiter what you want (a GET request for data), and the waiter goes to the kitchen (the server) to get it and brings it back to you. 
+
+----JSON----
+JSON (JavaScript Object Notation) is a lightweight data-interchange format that is easy for humans to read and write, and easy for machines to parse and generate. It is language -independent. It is widely used for transmitting data between a server and a web application, as well as for storing data in files or databases.
+
+----Async----
+Synchronous means working step-by-step (one thing after another).
+Asynchronous means doing background tasks that don’t block the main program. So if data is taking time to load, then JavaScript continues running other code. This behavior is called async or asynchronous.
+axios.get() is used to ask another server to give data. When you write axios.get("https://api.example.com/users"), your app sends a request, but that data takes time to come because of internet delay or server processing.
+JavaScript does not stop everything and wait for the result.It continues running other code, and this behavior is called asynchronous or async.Async means work that happens in the background and finishes later.For example, if you write console.log("Start"); axios.get(...); console.log("End");, the output will first show Start and then End, while the data comes later because the request needs time.
+A Promise is like a receipt or ticket saying, “I will give you the result later.” When axios.get() runs, it immediately returns a Promise.That Promise can be in three states: 
+Pending, which means still loading; 
+Resolved, which means success and data received; 
+Rejected, which means failed or error occurred.
+A real - life example is ordering food online: 
+order placed → Promise created
+cooking or delivery → Pending
+food arrives → Resolved
+restaurant cancels → Rejected
+To use axios Promises, you can use.then() and.catch().
+In .then(), you handle success and get the response data, and in .catch(), you handle errors.Another easier way is using async/await. In an async function, you write await axios.get(...), which means wait here until data comes, and it gives cleaner syntax. A simple shortcut to remember is: Sync means line by line instantly, Async means takes time and result comes later, and Promise means a future result container. 
+In React, this is commonly used inside useEffect(), where you call axios.get(url).then(res => setData(res.data)) because data comes later. The most important beginner understanding is that axios.get() does not directly return data. If you write const data = axios.get(url);, it gives a Promise, not actual data. The correct way is const res = await axios.get(url); console.log(res.data); where res.data contains the real response data.
+
+----Conditional Rendering-----
+Conditional Rendering means showing or hiding UI elements based on certain conditions.
+So basically, you have a variable or a condition, and you only want to display something if that condition is true.
+For e.g., in my Contact page, I have a state variable called 'data' which is initially an empty array. When I fetch data from the API, I update this state. If 'data' has elements, I display them. If 'data' is empty (during loading), I show a loading message. That's conditional rendering!
+
+---React Router DOM ---
+React Router DOM is an open-source Routing library that enables navigation(routing) between pages or views in a React application. It allows you to create single-page applications with multiple routes, where the URL changes dynamically without requiring a full page reload and only necessarily required components are rendered (as some components like header and footer remains same throughout the application). This makes your application faster and more efficient. In a traditional multi-page application, every time a user clicks a link, the entire page is reloaded from the server, which can be slow and resource-intensive. 
+
+Key Components:
+- BrowserRouter: It is a React component that wraps your entire application and enables routing using react-router-dom. It uses the HTML5 history API to keep your UI in sync with the URL. It tells React Router to use the browser’s URL to keep track of routes. It is the parent component that must wrap all the other components involved in routing.
+- Routes: It is a container that holds multiple Route components. When the URL matches the path of any Route inside Routes, that specific Route’s component gets rendered.
+- Route: It is a React component that defines a route with a specific path and the component to render when that path is matched with the URL.
+- Link: It is a React component that uses a declarative way to create navigation links that update the URL without reloading the page. It renders an anchor tag (<a>) but uses client-side routing instead of browser-default navigation. Unlike traditional anchor tags that cause a full page reload when clicked, Link components use client-side routing to update the URL and render the corresponding component without refreshing the entire page. This results in a faster and more seamless user experience, similar to native desktop applications.
+
+----Context API----
+Context API is a React feature that allows you to share data between components without having to pass props through every level of the component tree (i.e., avoiding props drilling). It is a way to manage and distribute state or data in a React application.
+
+Components of Context API:
+- Context: It is the space or placeholder where the data is stored.
+- Provider: It is a component that makes the data available to other components.
+- Consumer: It is a component that consumes or uses the data.
